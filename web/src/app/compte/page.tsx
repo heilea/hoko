@@ -44,8 +44,8 @@ export default async function DashboardPage() {
         </div>
       </dl>
       <p className="small muted">
-        Un contact = un clic sur « Voir le numéro »{vitrine ? ", sur vos annonces et sur votre vitrine" : ""}. Les vues ne sont pas
-        encore comptées.
+        Un contact = un clic sur « Voir le numéro »{vitrine ? ", sur vos annonces et sur votre vitrine" : ""}. Une vue = un affichage de la page d&apos;une
+        annonce.
       </p>
 
       {vitrine && (

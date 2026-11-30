@@ -3,7 +3,7 @@
  * partagés par « Voir le numéro » (`@/lib/numeros`) et « Signaler » (`@/lib/signaler`).
  *
  * Ce client ne sert qu'aux fonctions de la base réservées au serveur (`voir_numero_*`,
- * `signaler_annonce`, `controler_essai`). Il n'est jamais créé dans le navigateur, et la clé ne porte jamais le
+ * `signaler_annonce`, `controler_essai`, `compter_vue`). Il n'est jamais créé dans le navigateur, et la clé ne porte jamais le
  * préfixe NEXT_PUBLIC_.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
@@ -27,6 +27,13 @@ export type ServeurVisiteur = {
 
 function clientSecret(url: string, secret: string): SupabaseClient<Database> {
   return createClient<Database>(url, secret, { auth: { persistSession: false, autoRefreshToken: false } });
+}
+
+/** Client à clé secrète seul, sans empreinte du visiteur (vues d'une annonce). Null si non configuré. */
+export function serveurSecret(): SupabaseClient<Database> | null {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const secret = process.env.SUPABASE_SECRET_KEY;
+  return url && secret ? clientSecret(url, secret) : null;
 }
 
 export type ServeurEssais = {

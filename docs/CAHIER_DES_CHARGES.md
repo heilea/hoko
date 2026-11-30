@@ -84,7 +84,7 @@ Légende : ✅ présent dans le MVP (avec données d'exemple) · 🟡 maquette o
 | Tableau de bord, mes annonces, mon profil | 🟡 | Statuts et chiffres d'exemple |
 | Modifier / retirer / marquer « vendue » / republier | ⬜ | [Acquis] V1, règles en 5.1 |
 | Achat d'un boost | ✅ | Commande « en attente de paiement » avec numéro, 3 places par catégorie, activation par l'administrateur (page « Boosts ») |
-| Statistiques réelles (vues, contacts) | ⬜ | « Contacts » = numéros révélés |
+| Statistiques réelles (vues, contacts) | ✅ | « Contacts » = numéros révélés ; « Vues » = affichages de la page de l'annonce, rechargements compris (pas les vitrines en V1) |
 | Réinitialisation du mot de passe | ✅ | Lien envoyé par e-mail |
 
 ### 3.3 Côté administrateur 🟡
