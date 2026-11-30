@@ -281,6 +281,29 @@ export type Database = {
         }
         Relationships: []
       }
+      listing_vues: {
+        Row: {
+          listing_id: number
+          vues: number
+        }
+        Insert: {
+          listing_id: number
+          vues?: number
+        }
+        Update: {
+          listing_id?: number
+          vues?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "listing_vues_listing_id_fkey"
+            columns: ["listing_id"]
+            isOneToOne: true
+            referencedRelation: "listings"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       listings: {
         Row: {
           boost_jusqu_au: string | null
@@ -679,6 +702,7 @@ export type Database = {
           statut: string
         }[]
       }
+      compter_vue: { Args: { annonce_id: number }; Returns: undefined }
       controler_essai: {
         Args: {
           adresse_essai: string

@@ -16,7 +16,7 @@ export async function getAccountListings(compte: Account): Promise<AccountListin
   if (!supabase) return [];
   const { data, error } = await supabase
     .from("listings")
-    .select("id, titre, prix_xpf, statut, boost_jusqu_au, motif_refus, expire_le, categories(slug), contact_reveals(count), boosts(statut)")
+    .select("id, titre, prix_xpf, statut, boost_jusqu_au, motif_refus, expire_le, categories(slug), contact_reveals(count), listing_vues(vues), boosts(statut)")
     .eq("user_id", compte.id)
     .order("created_at", { ascending: false });
   if (error || !data) return [];

@@ -41,7 +41,7 @@ export type AccountListing = {
   categorie: string;
   statut: StatutAnnonce;
   boost: StatutBoost;
-  /** Les vues ne sont pas encore comptées. */
+  /** Affichages de la page de l'annonce, rechargements compris. */
   vues: number;
   /** Clics sur « Voir le numéro » de l'annonce (table `contact_reveals`). */
   contacts: number;
@@ -82,6 +82,8 @@ export type LigneAnnonce = Pick<Tables<"listings">, "id" | "titre" | "prix_xpf" 
   categories: Pick<Tables<"categories">, "slug"> | null;
   /** Nombre de clics sur « Voir le numéro », compté par la base. */
   contact_reveals?: { count: number }[];
+  /** Vues de la page de l'annonce (table `listing_vues`), absente tant qu'aucune vue. */
+  listing_vues?: { vues: number } | null;
   /** Commandes de boost de l'annonce : une commande non payée s'affiche « en attente ». */
   boosts?: { statut: string }[];
 };
@@ -156,7 +158,7 @@ export function versSuivi(ligne: LigneAnnonce, maintenant: number): AccountListi
         : ligne.boosts?.some((b) => b.statut === "en_attente_paiement")
           ? "en_attente_paiement"
           : "aucun",
-    vues: 0,
+    vues: ligne.listing_vues?.vues ?? 0,
     contacts: ligne.contact_reveals?.[0]?.count ?? 0,
     lien: statut === "active" ? `/annonces/${id}` : undefined,
     motif: statut === "refusee" ? (ligne.motif_refus ?? undefined) : undefined,

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { CompteurVue } from "@/components/CompteurVue";
 import { Galerie } from "@/components/Galerie";
 import { Icon } from "@/components/Icon";
 import { ListingCard } from "@/components/ListingCard";
@@ -56,6 +57,7 @@ async function Fiche({ params }: Pick<Props, "params">) {
 
   return (
     <>
+      <CompteurVue annonceId={annonce.id} />
       <section className="band">
         <div className="wrap stack">
           <nav className="fil small" aria-label="Fil d'Ariane">
