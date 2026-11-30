@@ -9,6 +9,8 @@ const eslintConfig = defineConfig([
   globalIgnores([
     // Default ignores of eslint-config-next:
     ".next/**",
+    // Dossiers de construction de la démo et du serveur de production local
+    ".next-*/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
