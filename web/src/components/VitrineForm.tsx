@@ -4,12 +4,15 @@ import { useActionState, useEffect, useRef } from "react";
 import { modifierVitrine, type EtatVitrine } from "@/app/actions";
 import { categories } from "@/lib/data";
 import { ILES } from "@/lib/validation";
-import { HORAIRE_LIGNE_MAX, HORAIRES_LIGNES_MAX, PRESENTATION_MAX, type ChampVitrine, type VitrineSaisie } from "@/lib/vitrine";
+import { HORAIRE_LIGNE_MAX, HORAIRES_LIGNES_MAX, PRESENTATION_MAX, SITE_MAX, type ChampVitrine, type VitrineSaisie } from "@/lib/vitrine";
 
 const initial: EtatVitrine = { statut: "initial" };
 
-/** Profil de la vitrine d'un pro, prérempli avec ce qui est enregistré. */
-export function VitrineForm({ valeurs }: { valeurs: VitrineSaisie }) {
+/**
+ * Profil de la vitrine d'un pro, prérempli avec ce qui est enregistré.
+ * `etatSite` : le lien enregistré est vérifié par Hoko, ou en attente de vérification.
+ */
+export function VitrineForm({ valeurs, etatSite }: { valeurs: VitrineSaisie; etatSite?: "valide" | "attente" }) {
   const [etat, envoyer, enCours] = useActionState(modifierVitrine, initial);
   const resume = useRef<HTMLDivElement>(null);
 
@@ -108,6 +111,29 @@ export function VitrineForm({ valeurs }: { valeurs: VitrineSaisie }) {
           Une plage par ligne, {HORAIRES_LIGNES_MAX} lignes de {HORAIRE_LIGNE_MAX} caractères au plus.
         </span>
         {erreur("horaires")}
+      </div>
+
+      <div className="champ">
+        <label htmlFor="site">Site web ou page Facebook (facultatif)</label>
+        <input
+          id="site"
+          name="site"
+          type="url"
+          inputMode="url"
+          maxLength={SITE_MAX}
+          defaultValue={saisie.site}
+          placeholder="https://www.facebook.com/votrepage"
+          autoComplete="url"
+          {...champ("site")}
+        />
+        <span className="small muted">
+          {etatSite === "attente"
+            ? "Ce lien attend la vérification de Hoko : il apparaîtra sur votre vitrine une fois vérifié."
+            : etatSite === "valide"
+              ? "Lien vérifié par Hoko et affiché sur votre vitrine. Un nouveau lien sera vérifié à son tour avant d'apparaître."
+              : "Une seule adresse, qui commence par https://. Hoko la vérifie avant de l'afficher sur votre vitrine."}
+        </span>
+        {erreur("site")}
       </div>
 
       <button className="btn btn-primary" type="submit" disabled={enCours}>

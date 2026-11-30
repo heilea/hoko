@@ -60,7 +60,7 @@ Légende : ✅ présent dans le MVP (avec données d'exemple) · 🟡 maquette o
 | Page d'annonce | 🟡 | Titre, prix, description, lieu, date, vendeur, annonces similaires. Photos : emplacement vide tant que l'envoi n'existe pas |
 | Bouton « Voir le numéro » | ✅ | Numéro servi à la demande (5.4) |
 | Annuaire des pros, filtre par secteur | ✅ | Seuls les pros vérifiés y figurent |
-| Vitrine d'un pro | ✅ | Présentation, horaires, téléphone, annonces |
+| Vitrine d'un pro | ✅ | Présentation, horaires, téléphone, annonces, site web ou page Facebook vérifié par l'administrateur |
 | Liste et recherche par île | 🟡 | [Acquis] V1. Aujourd'hui, le nom de l'île est seulement reconnu dans la recherche par mot-clé |
 | Filtres avancés (prix, tri) | ⬜ | [Proposé] V1.1 |
 | Signaler une annonce | ✅ | Sans compte, motif à choisir ; une fois par annonce et par visiteur, 5 par heure (5.6) |
@@ -90,7 +90,7 @@ Légende : ✅ présent dans le MVP (avec données d'exemple) · 🟡 maquette o
 ### 3.3 Côté administrateur 🟡
 
 - ✅ **File de validation des annonces** (`/admin`) : les plus anciennes d'abord ; valider, ou refuser avec un motif que l'annonceur lit dans « Mes annonces ». La base vérifie le rôle d'administrateur à chaque décision et garde qui a décidé et quand.
-- ✅ Vitrines : badge « Pro vérifié », activation, suspension (5.3).
+- ✅ Vitrines : badge « Pro vérifié », activation, suspension, vérification du lien du site web (5.3).
 - ✅ Espaces pub : création, activation, annulation, retrait (5.5).
 - ✅ Signalements (`/admin/signalements`) : annonces signalées, les plus signalées d'abord ; retirer l'annonce avec un motif lu par l'annonceur, ou classer sans suite (5.6).
 - ⬜ Suspension de compte, statistiques globales.
@@ -179,6 +179,7 @@ Les photos d'une annonce terminée sont effacées 30 jours après la fin **[À c
 - **[Acquis]** Le pro modifie lui-même secteur, lieu, présentation (1 000 caractères, sans e-mail) et horaires (7 lignes). Le nom de l'entreprise et le numéro TAHITI ne se changent qu'en contactant Hoko. **[Proposé]** Les changements du profil ne repassent pas par la validation.
 - **[Acquis]** Documents de la DICP en V1 : Hoko écrit au pro à l'adresse de son compte et les reçoit par e-mail, sans dépôt sur le site (dépôt en ligne en V2).
 - **[Acquis]** Administration « Vitrines » : numéro TAHITI, e-mail et téléphone du compte, gestes « Pro vérifié », « Activer », « Suspendre ».
+- **[Acquis]** Site web de la vitrine : un seul lien facultatif (site web ou page Facebook, en `https://`). Il n'apparaît qu'après vérification par l'administrateur (« Valider le lien » ou « Refuser »). Un nouveau lien attend à son tour ; pendant ce temps, la vitrine reste en ligne sans lien. Bouton « Voir sur Facebook » ou « Voir le site web », ouvert dans un nouvel onglet, non compté par Google comme une recommandation. Ni les particuliers ni les annonces n'ont de lien cliquable.
 - **[À décider]** : engagement minimum, résiliation, liste exacte des documents de la DICP.
 
 ### 5.4 Contact et protection des données de contact [Acquis]

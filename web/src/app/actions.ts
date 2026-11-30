@@ -411,6 +411,7 @@ export async function modifierVitrine(_precedent: EtatVitrine, formulaire: FormD
     commune: lire(formulaire, "commune", 200),
     presentation: lire(formulaire, "presentation", 5000),
     horaires: lire(formulaire, "horaires", 2000),
+    site: lire(formulaire, "site", 1000),
   };
   const compte = await getSession();
   if (!compte || compte.type !== "pro") {
@@ -432,6 +433,15 @@ export async function modifierVitrine(_precedent: EtatVitrine, formulaire: FormD
   if (error) {
     console.error("Vitrine refusée par la base :", error.code);
     return { statut: "erreurs", erreurs: {}, saisie, general: "La vitrine n'a pas pu être enregistrée. Réessayez dans quelques minutes." };
+  }
+  // Site web : un nouveau lien attend la vérification de Hoko ; le même lien ne change rien
+  const { error: erreurSite } = await supabase.rpc("proposer_site", { lien: vitrine.site });
+  if (erreurSite) {
+    console.error("Lien de la vitrine refusé par la base :", erreurSite.code);
+    updateTag(TAG_VITRINES);
+    return erreurSite.hint === "lien"
+      ? { statut: "erreurs", erreurs: { site: "Cette adresse n'est pas acceptée. Collez l'adresse complète, qui commence par https://." }, saisie }
+      : { statut: "erreurs", erreurs: {}, saisie, general: "Le profil est enregistré, mais pas le lien. Réessayez dans quelques minutes." };
   }
   // L'annuaire et la page publique de la vitrine relisent aussitôt
   updateTag(TAG_VITRINES);

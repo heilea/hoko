@@ -113,7 +113,7 @@ export async function getVitrine(compte: Account): Promise<Vitrine | null> {
 
   const { data: vitrine } = await supabase
     .from("shops")
-    .select("id, slug, nom, secteur, ile, commune, presentation, horaires, verifie, statut, categories(slug)")
+    .select("id, slug, nom, secteur, ile, commune, presentation, horaires, verifie, statut, site_web, categories(slug), shop_private(site_propose)")
     .eq("user_id", compte.id)
     .maybeSingle();
   if (!vitrine) return null;
@@ -139,5 +139,7 @@ export async function getVitrine(compte: Account): Promise<Vitrine | null> {
     annonces: count ?? 0,
     contacts: contacts ?? 0,
     maximum: MAX_ANNONCES_PRO,
+    siteWeb: vitrine.site_web ?? undefined,
+    sitePropose: vitrine.shop_private?.site_propose ?? undefined,
   };
 }

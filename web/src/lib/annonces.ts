@@ -24,6 +24,8 @@ export type LigneListing = Pick<
 
 /** Une vitrine telle que la base la renvoie, avec sa catégorie. */
 export type LigneVitrine = Pick<Tables<"shops">, "slug" | "nom" | "secteur" | "ile" | "commune" | "presentation" | "horaires"> & {
+  /** Lien vérifié par Hoko. */
+  site_web?: string | null;
   categories: Pick<Tables<"categories">, "slug"> | null;
 };
 
@@ -80,6 +82,7 @@ export function versPro(ligne: LigneVitrine): Pro {
     commune: ligne.commune,
     presentation: ligne.presentation,
     horaires: ligne.horaires,
+    siteWeb: ligne.site_web ?? undefined,
   };
 }
 

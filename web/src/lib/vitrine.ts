@@ -9,8 +9,12 @@ import { COMMUNE_MAX, ILES } from "./validation";
 export const PRESENTATION_MAX = 1000;
 export const HORAIRES_LIGNES_MAX = 7;
 export const HORAIRE_LIGNE_MAX = 60;
+export const SITE_MAX = 300;
 
-export type ChampVitrine = "secteur" | "ile" | "commune" | "presentation" | "horaires";
+/** Même règle que la base (contrainte et fonction `proposer_site`). */
+const FORMAT_SITE = /^https:\/\/[A-Za-z0-9.-]+\.[A-Za-z]{2,}(:[0-9]{1,5})?(\/[^\s<>"]*)?$/;
+
+export type ChampVitrine = "secteur" | "ile" | "commune" | "presentation" | "horaires" | "site";
 export type VitrineSaisie = Record<ChampVitrine, string>;
 
 export type VitrineValide = {
@@ -20,6 +24,8 @@ export type VitrineValide = {
   presentation: string;
   /** Une ligne par plage, sans ligne vide. */
   horaires: string[];
+  /** Site web ou page Facebook proposé ; vide = pas de lien. */
+  site: string;
 };
 
 export type ResultatVitrine =
@@ -58,8 +64,36 @@ export function validerVitrine(saisie: VitrineSaisie): ResultatVitrine {
     erreurs.horaires = `Chaque ligne fait ${HORAIRE_LIGNE_MAX} caractères au plus.`;
   }
 
+  const site = lireSite(saisie.site);
+  if (site === null) {
+    erreurs.site = "Collez l'adresse complète, qui commence par https:// (par exemple https://www.facebook.com/votrepage).";
+  }
+
   if (Object.keys(erreurs).length > 0) return { ok: false, erreurs };
-  return { ok: true, vitrine: { secteur: saisie.secteur, ile: saisie.ile, commune, presentation, horaires } };
+  return { ok: true, vitrine: { secteur: saisie.secteur, ile: saisie.ile, commune, presentation, horaires, site: site ?? "" } };
+}
+
+/**
+ * Site web saisi par le pro (SPEC.md, section 4 sexies) : adresse en https:// seulement, sans
+ * identifiants cachés ni espaces. Renvoie "" si le champ est vide, null si l'adresse est refusée.
+ */
+export function lireSite(saisie: string | undefined): string | null {
+  const net = (saisie ?? "").trim();
+  if (!net) return "";
+  if (net.length > SITE_MAX || !FORMAT_SITE.test(net)) return null;
+  return net;
+}
+
+/** Libellé du bouton de la vitrine : « Voir sur Facebook » pour une page Facebook. */
+export function libelleSite(site: string): string {
+  let hote = "";
+  try {
+    hote = new URL(site).hostname.toLowerCase();
+  } catch {
+    // Adresse illisible : libellé général
+  }
+  const facebook = ["facebook.com", "fb.com"].some((domaine) => hote === domaine || hote.endsWith(`.${domaine}`));
+  return facebook ? "Voir sur Facebook" : "Voir le site web";
 }
 
 /** Une vitrine est visible du public seulement si elle est active (payée) et vérifiée. */
@@ -84,10 +118,12 @@ export function etapesVitrine(vitrine: { statut: StatutVitrine; verifie: boolean
 }
 
 /** Gestes de l'administrateur sur une vitrine (fonction `decider_vitrine` de la base). */
-export type GesteVitrine = "verifier" | "retirer_badge" | "activer" | "suspendre";
+export type GesteVitrine = "verifier" | "retirer_badge" | "activer" | "suspendre" | "valider_lien" | "refuser_lien";
+
+const GESTES_VITRINE: readonly GesteVitrine[] = ["verifier", "retirer_badge", "activer", "suspendre", "valider_lien", "refuser_lien"];
 
 export function lireGesteVitrine(valeur: unknown): GesteVitrine | null {
-  return valeur === "verifier" || valeur === "retirer_badge" || valeur === "activer" || valeur === "suspendre" ? valeur : null;
+  return GESTES_VITRINE.find((geste) => geste === valeur) ?? null;
 }
 
 /** Boutons proposés à l'administrateur, selon l'état de la vitrine. */
@@ -103,6 +139,8 @@ export const LIBELLE_GESTE_VITRINE: Record<GesteVitrine, string> = {
   retirer_badge: "Retirer le badge",
   activer: "Activer (paiement reçu)",
   suspendre: "Suspendre",
+  valider_lien: "Valider le lien",
+  refuser_lien: "Refuser le lien",
 };
 
 export const CONFIRMATION_VITRINE: Record<GesteVitrine, string> = {
@@ -110,4 +148,6 @@ export const CONFIRMATION_VITRINE: Record<GesteVitrine, string> = {
   retirer_badge: "Badge retiré : la vitrine n'est plus en ligne.",
   activer: "Vitrine activée.",
   suspendre: "Vitrine suspendue : elle et ses annonces ont quitté le site.",
+  valider_lien: "Lien validé : il apparaît sur la vitrine.",
+  refuser_lien: "Lien refusé : il n'apparaîtra pas sur la vitrine.",
 };

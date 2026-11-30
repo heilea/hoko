@@ -75,6 +75,10 @@ export type Vitrine = {
   maximum: number;
   /** Clics sur « Voir le numéro » de la page de la vitrine. */
   contacts: number;
+  /** Lien vérifié par Hoko, affiché sur la vitrine. */
+  siteWeb?: string;
+  /** Lien proposé, en attente de vérification par Hoko. */
+  sitePropose?: string;
 };
 
 /** Une ligne de la table `listings` (types générés), avec le slug de sa catégorie. */

@@ -25,6 +25,10 @@ export type VitrineAdmin = {
   email: string;
   annoncesEnLigne: number;
   creeeLe: string;
+  /** Lien affiché sur la vitrine (vérifié). */
+  siteWeb?: string;
+  /** Lien proposé par le pro, à vérifier. */
+  sitePropose?: string;
 };
 
 /**
@@ -49,6 +53,8 @@ export async function getVitrinesAdmin(): Promise<VitrineAdmin[]> {
     email: v.email ?? "—",
     annoncesEnLigne: v.annonces_en_ligne,
     creeeLe: v.creee_le,
+    siteWeb: v.site_web ?? undefined,
+    sitePropose: v.site_propose ?? undefined,
   }));
 }
 

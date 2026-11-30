@@ -40,7 +40,7 @@ describe("profil de la vitrine", () => {
     const resultat = validerVitrine(saisie);
     expect(resultat).toEqual({
       ok: true,
-      vitrine: { secteur: "services", ile: "Tahiti", commune: "Faa'a", presentation: "Plomberie depuis 1998.", horaires: ["Lun-ven 7h-16h", "Sam 8h-12h"] },
+      vitrine: { secteur: "services", ile: "Tahiti", commune: "Faa'a", presentation: "Plomberie depuis 1998.", horaires: ["Lun-ven 7h-16h", "Sam 8h-12h"], site: "" },
     });
   });
 

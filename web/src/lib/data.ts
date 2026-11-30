@@ -59,6 +59,8 @@ export type Pro = {
   presentation: string;
   /** Horaires d'ouverture, une ligne par plage. */
   horaires: string[];
+  /** Site web ou page Facebook, vérifié par Hoko avant d'être affiché. */
+  siteWeb?: string;
 };
 
 /** Un pro ne peut pas avoir plus de 20 annonces actives dans sa vitrine. */

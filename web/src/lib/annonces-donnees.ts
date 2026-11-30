@@ -32,7 +32,7 @@ const PAGE_VIDE: PageAnnonces = { annonces: [], total: 0, page: 1, pages: 1 };
 
 const COLONNES =
   "id, titre, description, prix_xpf, suffixe_prix, ile, commune, vendeur_nom, created_at, boost_jusqu_au, shop_id, categories(slug), shops(slug), photos(id, chemin, ordre)";
-const COLONNES_VITRINE = "slug, nom, secteur, ile, commune, presentation, horaires, categories(slug)";
+const COLONNES_VITRINE = "slug, nom, secteur, ile, commune, presentation, horaires, site_web, categories(slug)";
 
 function enAnnonces(lignes: LigneListing[] | null): Listing[] {
   const maintenant = Date.now();

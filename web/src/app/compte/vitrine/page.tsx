@@ -79,7 +79,9 @@ export default async function VitrinePage({ searchParams }: PageProps<"/compte/v
             commune: vitrine.commune,
             presentation: vitrine.presentation,
             horaires: vitrine.horaires.join("\n"),
+            site: vitrine.sitePropose ?? vitrine.siteWeb ?? "",
           }}
+          etatSite={vitrine.sitePropose ? "attente" : vitrine.siteWeb ? "valide" : undefined}
         />
       </div>
     </>
