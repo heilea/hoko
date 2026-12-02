@@ -8,6 +8,7 @@ import { RevealPhone } from "@/components/RevealPhone";
 import { getPro, getProListings } from "@/lib/annonces-donnees";
 import { getCategory, MAX_ANNONCES_PRO } from "@/lib/data";
 import { sigle } from "@/lib/format";
+import { libelleSite } from "@/lib/vitrine";
 
 type Props = PageProps<"/pros/[slug]">;
 
@@ -114,6 +115,13 @@ async function Vitrine({ params }: Pick<Props, "params">) {
 
           <aside className="achat" aria-label="Contact et horaires">
             <RevealPhone cible={{ type: "pro", id: pro.slug }} nom={pro.nom} />
+            {pro.siteWeb && (
+              // Lien vérifié par Hoko ; nouvel onglet, sans recommandation pour Google (SPEC.md, section 4 sexies)
+              <a className="btn btn-secondary btn-block" href={pro.siteWeb} target="_blank" rel="noopener noreferrer nofollow ugc">
+                {libelleSite(pro.siteWeb)}
+                <span className="sr-only"> (nouvel onglet)</span>
+              </a>
+            )}
             <dl className="infos">
               <dt>
                 <Icon name="horloge" />

@@ -350,6 +350,9 @@ footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; g
 .moderation-tete { display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline; justify-content: space-between; }
 .moderation-tete h2 { font-size: 20px; line-height: 26px; overflow-wrap: anywhere; }
 .moderation-carte .description { white-space: pre-line; overflow-wrap: anywhere; }
+.moderation-carte dd, .lien-propose { overflow-wrap: anywhere; }
+.lien-a-verifier { display: grid; gap: 8px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .moderation-form { gap: 12px; }
 .moderation-form textarea { min-height: 64px; }
 .suivi-motif { grid-column: 1 / -1; color: var(--erreur); margin: 0; overflow-wrap: anywhere; }

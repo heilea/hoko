@@ -24,6 +24,7 @@ export default async function AdminVitrinesPage({ searchParams }: PageProps<"/ad
 
   const vitrines = await getVitrinesAdmin();
   const enAttente = vitrines.filter((v) => !vitrineEnLigne(v)).length;
+  const liens = vitrines.filter((v) => v.sitePropose).length;
 
   return (
     <>
@@ -31,6 +32,7 @@ export default async function AdminVitrinesPage({ searchParams }: PageProps<"/ad
         <h1>Vitrines</h1>
         <span className="muted">
           {vitrines.length} au total, {enAttente} pas encore en ligne
+          {liens > 0 && `, ${liens} lien${liens > 1 ? "s" : ""} à vérifier`}
         </span>
       </div>
 
@@ -89,7 +91,39 @@ export default async function AdminVitrinesPage({ searchParams }: PageProps<"/ad
                 <dd>{vitrine.annoncesEnLigne}</dd>
                 <dt>Inscrit le</dt>
                 <dd>{dateCourte(vitrine.creeeLe)}</dd>
+                <dt>Site web</dt>
+                <dd>
+                  {vitrine.siteWeb ? (
+                    <a className="link" href={vitrine.siteWeb} target="_blank" rel="noopener noreferrer nofollow">
+                      {vitrine.siteWeb}
+                    </a>
+                  ) : (
+                    "—"
+                  )}
+                </dd>
               </dl>
+              {vitrine.sitePropose && (
+                <div className="avis lien-a-verifier">
+                  <p className="small">
+                    <strong>Nouveau lien à vérifier :</strong> ouvrez-le et vérifiez qu&apos;il mène bien au site ou à la page
+                    Facebook de cette entreprise.
+                  </p>
+                  <p className="small lien-propose">
+                    <a className="link" href={vitrine.sitePropose} target="_blank" rel="noopener noreferrer nofollow">
+                      {vitrine.sitePropose}
+                    </a>
+                  </p>
+                  <form action={deciderVitrine} className="boutons">
+                    <input type="hidden" name="id" value={vitrine.id} />
+                    <button className="btn btn-petit btn-primary" type="submit" name="geste" value="valider_lien">
+                      {LIBELLE_GESTE_VITRINE.valider_lien}
+                    </button>
+                    <button className="btn btn-petit btn-secondary" type="submit" name="geste" value="refuser_lien">
+                      {LIBELLE_GESTE_VITRINE.refuser_lien}
+                    </button>
+                  </form>
+                </div>
+              )}
               <div className="suivi-actions">
                 {vitrineEnLigne(vitrine) && (
                   <Link className="link" href={`/pros/${vitrine.slug}`}>

@@ -533,16 +533,19 @@ export type Database = {
         Row: {
           numero_tahiti: string
           shop_id: string
+          site_propose: string | null
           telephone: string
         }
         Insert: {
           numero_tahiti: string
           shop_id: string
+          site_propose?: string | null
           telephone: string
         }
         Update: {
           numero_tahiti?: string
           shop_id?: string
+          site_propose?: string | null
           telephone?: string
         }
         Relationships: [
@@ -566,6 +569,7 @@ export type Database = {
           nom: string
           presentation: string
           secteur: string
+          site_web: string | null
           slug: string
           statut: string
           user_id: string
@@ -581,6 +585,7 @@ export type Database = {
           nom: string
           presentation?: string
           secteur: string
+          site_web?: string | null
           slug: string
           statut?: string
           user_id: string
@@ -596,6 +601,7 @@ export type Database = {
           nom?: string
           presentation?: string
           secteur?: string
+          site_web?: string | null
           slug?: string
           statut?: string
           user_id?: string
@@ -782,6 +788,7 @@ export type Database = {
         Returns: undefined
       }
       photo_en_premier: { Args: { photo_id: number }; Returns: undefined }
+      proposer_site: { Args: { lien: string }; Returns: undefined }
       rechercher_annonces: {
         Args: { recherche: string }
         Returns: {
@@ -839,6 +846,8 @@ export type Database = {
           nom: string
           numero_tahiti: string
           secteur: string
+          site_propose: string
+          site_web: string
           slug: string
           statut: string
           telephone: string
