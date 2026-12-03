@@ -151,7 +151,7 @@ Tahiti, Moorea, Raiatea, Bora Bora, Huahine, Nuku Hiva — liste d'exemple.
 | Modifier le contenu ou les photos | Retour **en attente de validation** ; à la validation, 30 jours repartent |
 | Boost qui dépasse la fin | La fin de l'annonce est repoussée jusqu'à la fin du boost |
 
-Les photos d'une annonce terminée sont effacées 30 jours après la fin **[À confirmer]**. Rappel par e-mail avant expiration : avec Resend. Annonces pro : pas de date de fin, elles suivent leur vitrine (5.3) **[Acquis]**.
+Les photos d'une annonce terminée (vendue, retirée, expirée ou refusée) sont effacées 30 jours après la fin, par une purge automatique quotidienne ; une annonce republiée ensuite revient sans photos **[Acquis]**. Rappel par e-mail avant expiration : avec Resend. Annonces pro : pas de date de fin, elles suivent leur vitrine (5.3) **[Acquis]**.
 
 ### 5.2 Boost [Acquis]
 
@@ -265,7 +265,7 @@ Pages numérotées dans l'adresse (`?page=2`, recherche gardée : `?q=pirogue&pa
 - **Mots de passe** : gérés par Supabase Auth, qui les hache. Jamais en clair. Les comptes de démonstration ont été retirés.
 - **Session** : cookie `httpOnly`, `sameSite=lax`, `secure` en production, signé avec `SESSION_SECRET`. **Sans cette variable, la connexion est désactivée en production** [Acquis].
 - **Connexion** ✅ : même message d'erreur pour e-mail inconnu et mot de passe faux. Après 10 mots de passe faux en 15 minutes sur un même e-mail, la connexion à ce compte attend la fin des 15 minutes ; une connexion réussie remet le compteur à zéro. Plafond de 50 essais ratés en 15 minutes par adresse IP (les abonnés mobiles partagent souvent une adresse).
-- **Envoi de photos** ✅ : le serveur vérifie le type réel du fichier (pas seulement l'extension), retire toutes les métadonnées (position GPS, modèle du téléphone) et réduit l'image (1 600 px, vignette 480 px) avec la bibliothèque sharp, puis la stocke dans Supabase Storage. Seul le serveur dépose et efface dans le stockage (clé secrète, jamais envoyée au navigateur) : un compte ne peut pas y déposer de fichier lui-même. Une photo par requête, pour rester sous la limite d'envoi de Vercel (4,5 Mo). Les adresses des fichiers sont publiques mais impossibles à deviner ; elles ne sont données que par les pages qui montrent l'annonce. **[À faire]** : effacer les photos 30 jours après la fin d'une annonce.
+- **Envoi de photos** ✅ : le serveur vérifie le type réel du fichier (pas seulement l'extension), retire toutes les métadonnées (position GPS, modèle du téléphone) et réduit l'image (1 600 px, vignette 480 px) avec la bibliothèque sharp, puis la stocke dans Supabase Storage. Seul le serveur dépose et efface dans le stockage (clé secrète, jamais envoyée au navigateur) : un compte ne peut pas y déposer de fichier lui-même. Une photo par requête, pour rester sous la limite d'envoi de Vercel (4,5 Mo). Les adresses des fichiers sont publiques mais impossibles à deviner ; elles ne sont données que par les pages qui montrent l'annonce. Purge ✅ : une fois par jour, une tâche planifiée Vercel efface les photos des annonces terminées depuis plus de 30 jours (fichiers puis lignes de la base) ; l'adresse de la purge n'obéit qu'à Vercel (`CRON_SECRET`).
 - **Validation** : toujours côté serveur ; échapper tout texte saisi par les utilisateurs.
 - **Anti-abus** ✅ :
   - inscription et mot de passe oublié : 3 demandes par heure au plus par e-mail, 20 par adresse IP ;
