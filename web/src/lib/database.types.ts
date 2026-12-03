@@ -788,6 +788,13 @@ export type Database = {
         Returns: undefined
       }
       photo_en_premier: { Args: { photo_id: number }; Returns: undefined }
+      photos_a_purger: {
+        Args: { nombre?: number }
+        Returns: {
+          chemin: string
+          id: number
+        }[]
+      }
       proposer_site: { Args: { lien: string }; Returns: undefined }
       rechercher_annonces: {
         Args: { recherche: string }
@@ -819,6 +826,7 @@ export type Database = {
           isSetofReturn: true
         }
       }
+      retirer_photos_purgees: { Args: { ids: number[] }; Returns: number }
       signaler_annonce: {
         Args: {
           adresse: string

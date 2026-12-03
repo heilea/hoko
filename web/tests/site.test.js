@@ -71,7 +71,8 @@ describe("site web : règles de la base", () => {
   const dossier = join(import.meta.dirname, "..", "supabase", "migrations");
   const migration = readdirSync(dossier)
     .filter((nom) => nom.endsWith("_site_vitrine.sql"))
-    .map((nom) => readFileSync(join(dossier, nom), "utf8"))
+    // Fins de ligne Windows ou Unix selon la copie de Git
+    .map((nom) => readFileSync(join(dossier, nom), "utf8").replace(/\r\n/g, "\n"))
     .join("\n");
 
   test("le lien proposé reste privé, seul le lien vérifié est public", () => {
