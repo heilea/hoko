@@ -79,7 +79,7 @@ async function Fiche({ params }: Pick<Props, "params">) {
             )}
           </nav>
 
-          <div className="cols">
+          <div className="cols fiche-cols">
             <article className="stack">
               {annonce.photos.length > 0 ? (
                 <Galerie photos={annonce.photos} titre={annonce.titre} />

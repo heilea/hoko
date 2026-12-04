@@ -25,7 +25,7 @@ import {
   versSuivi,
 } from "../src/lib/accounts";
 import { MAX_ANNONCES_PARTICULIER, MAX_ANNONCES_PRO } from "../src/lib/data";
-import { cheminDeRetour } from "../src/lib/redirection";
+import { cheminDeRetour, echecLien } from "../src/lib/redirection";
 
 const MAINTENANT = Date.parse("2026-11-16T12:00:00Z");
 const actives = (n) => Array.from({ length: n }, () => ({ statut: "active" }));
@@ -213,5 +213,20 @@ describe("retour après un lien reçu par e-mail", () => {
     for (const piege of ["//exemple.com", "https://exemple.com", "/\\exemple.com", "\\\\exemple.com", "exemple.com", "/ x", "", null, undefined]) {
       expect(cheminDeRetour(piege), String(piege)).toBe("/compte");
     }
+  });
+});
+
+describe("lien reçu par e-mail qui n'ouvre pas de session", () => {
+  test("inscription avec un code : l'adresse est confirmée, pas de message d'erreur", () => {
+    expect(echecLien("/compte", true)).toBe("confirmee");
+  });
+
+  test("inscription sans code : lien expiré ou déjà servi", () => {
+    expect(echecLien("/compte", false)).toBe("lien");
+  });
+
+  test("mot de passe oublié : ouvrir le lien dans le navigateur de la demande", () => {
+    expect(echecLien("/mot-de-passe/nouveau", true)).toBe("lien-mdp");
+    expect(echecLien("/mot-de-passe/nouveau", false)).toBe("lien-mdp");
   });
 });

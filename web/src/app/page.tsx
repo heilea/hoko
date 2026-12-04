@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, type ReactNode } from "react";
 import { CategoryNav } from "@/components/CategoryNav";
 import { EspacePub } from "@/components/EspacePub";
 import { Icon } from "@/components/Icon";
@@ -16,30 +16,53 @@ type Recherche = PageProps<"/">["searchParams"];
 export default function HomePage({ searchParams }: PageProps<"/">) {
   return (
     <main>
-      <section className="band" aria-label="Publicité">
-        <div className="wrap">
-          {/* Espace pub d'accueil : un seul annonceur à la fois, 30 jours (SPEC.md, 3 ter) */}
-          <EspacePub />
-        </div>
-      </section>
+      {/* La recherche vient de l'URL : elle n'est connue qu'à la requête, d'où le Suspense */}
+      <Suspense fallback={<Sections annonces={<AnnoncesChargement />} />}>
+        <AccueilRecherche searchParams={searchParams} />
+      </Suspense>
+    </main>
+  );
+}
 
-      <section className="band band-suite" id="categories">
-        <div className="wrap stack">
-          <h2>Catégories</h2>
-          <CategoryNav />
-        </div>
-      </section>
+async function AccueilRecherche({ searchParams }: { searchParams: Recherche }) {
+  const { q, page } = await searchParams;
+  const recherche = (Array.isArray(q) ? q[0] : q)?.trim() || undefined;
+  return <Sections recherche={Boolean(recherche)} annonces={<Annonces q={recherche} page={lirePage(page)} />} />;
+}
 
-      <section className="band band-suite">
-        <div className="wrap cols">
-          {/* La recherche vient de l'URL : elle n'est connue qu'à la requête, d'où le Suspense */}
-          <Suspense fallback={<AnnoncesChargement />}>
-            <AnnoncesRecherchees searchParams={searchParams} />
-          </Suspense>
-          <ProDirectory />
-        </div>
-      </section>
+/**
+ * Sections de l'accueil. Pendant une recherche, les résultats passent en premier : sur téléphone,
+ * la pub et les catégories les repoussaient hors de l'écran.
+ */
+function Sections({ annonces, recherche = false }: { annonces: ReactNode; recherche?: boolean }) {
+  const pub = (
+    <section className="band band-suite" aria-label="Publicité" key="pub">
+      <div className="wrap">
+        {/* Espace pub d'accueil : un seul annonceur à la fois, 30 jours (SPEC.md, 3 ter) */}
+        <EspacePub />
+      </div>
+    </section>
+  );
+  const categories = (
+    <section className="band band-suite" id="categories" key="categories">
+      <div className="wrap stack">
+        <h2>Catégories</h2>
+        <CategoryNav />
+      </div>
+    </section>
+  );
+  const liste = (
+    <section className="band band-suite" key="annonces">
+      <div className="wrap cols">
+        {annonces}
+        <ProDirectory />
+      </div>
+    </section>
+  );
 
+  return (
+    <>
+      {recherche ? [liste, pub, categories] : [pub, categories, liste]}
       <section className="band band-suite">
         <div className="wrap rappels">
           <span>
@@ -56,14 +79,8 @@ export default function HomePage({ searchParams }: PageProps<"/">) {
           </span>
         </div>
       </section>
-    </main>
+    </>
   );
-}
-
-async function AnnoncesRecherchees({ searchParams }: { searchParams: Recherche }) {
-  const { q, page } = await searchParams;
-  const recherche = (Array.isArray(q) ? q[0] : q)?.trim();
-  return <Annonces q={recherche} page={lirePage(page)} />;
 }
 
 /** En attendant la recherche : le titre est là, mais pas encore d'annonces non filtrées. */

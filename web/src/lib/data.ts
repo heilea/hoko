@@ -73,7 +73,7 @@ export const MAX_ANNONCES_PRO = 20;
 export const MAX_ANNONCES_PARTICULIER = 5;
 
 export const categories: Category[] = [
-  { slug: "vehicules", nom: "Véhicules", icone: "vehicules", description: "Voitures, scooters, pick-up et pièces détachées." },
+  { slug: "vehicules", nom: "Véhicules", icone: "vehicules", description: "Voitures, motos, scooters, pick-up et pièces détachées." },
   { slug: "immobilier", nom: "Immobilier", icone: "immobilier", description: "Locations, ventes et terrains, de Tahiti aux îles." },
   { slug: "emploi", nom: "Emploi", icone: "emploi", description: "Offres et demandes d'emploi." },
   { slug: "services", nom: "Services", icone: "services", description: "Plomberie, jardinage, cours et dépannage." },

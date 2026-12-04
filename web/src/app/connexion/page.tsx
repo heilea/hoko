@@ -55,6 +55,29 @@ async function DejaConnecte() {
 
 async function MessageLien({ searchParams }: Pick<PageProps<"/connexion">, "searchParams">) {
   const { erreur } = await searchParams;
+  if (erreur === "confirmee") {
+    return (
+      <div className="avis" role="status">
+        <p>
+          <strong>Votre adresse est confirmée.</strong>
+        </p>
+        <p className="small">Connectez-vous avec votre e-mail et votre mot de passe.</p>
+      </div>
+    );
+  }
+  if (erreur === "lien-mdp") {
+    return (
+      <div className="avis avis-erreur" role="alert">
+        <p>
+          <strong>Le lien n’a pas pu être ouvert ici.</strong>
+        </p>
+        <p className="small">
+          Ouvrez-le dans le navigateur où vous avez fait la demande : dans l’e-mail, copiez le lien, puis collez-le dans la
+          barre d’adresse de ce navigateur. S’il a déjà servi, demandez-en un nouveau depuis « Mot de passe oublié ».
+        </p>
+      </div>
+    );
+  }
   if (erreur !== "lien") return null;
   return (
     <div className="avis avis-erreur" role="alert">

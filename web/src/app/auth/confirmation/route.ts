@@ -4,7 +4,7 @@
  */
 import type { EmailOtpType } from "@supabase/supabase-js";
 import { NextResponse, type NextRequest } from "next/server";
-import { cheminDeRetour } from "@/lib/redirection";
+import { cheminDeRetour, echecLien } from "@/lib/redirection";
 import { creerClientServeur } from "@/lib/supabase-serveur";
 
 const TYPES: EmailOtpType[] = ["signup", "email", "recovery", "invite", "magiclink", "email_change"];
@@ -14,8 +14,8 @@ export async function GET(request: NextRequest) {
   const suite = cheminDeRetour(parametres.get("suite"));
   const supabase = await creerClientServeur();
 
+  const code = parametres.get("code");
   if (supabase) {
-    const code = parametres.get("code");
     const jeton = parametres.get("token_hash");
     const type = parametres.get("type") as EmailOtpType | null;
 
@@ -30,5 +30,5 @@ export async function GET(request: NextRequest) {
     if (!error) return NextResponse.redirect(new URL(suite, request.url));
   }
 
-  return NextResponse.redirect(new URL("/connexion?erreur=lien", request.url));
+  return NextResponse.redirect(new URL(`/connexion?erreur=${echecLien(suite, Boolean(code))}`, request.url));
 }
